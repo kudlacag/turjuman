@@ -1,5 +1,7 @@
 // components/Header.js
 import React, { useState } from 'react';
+import {Link} from 'react-router-dom';
+// import {HashLink} from 'react-router-hash-link'; 
 import './Header.css'
 
 const Header = () => {
@@ -21,15 +23,24 @@ const Header = () => {
             ☰
           </button>
           
-          <ul className="nav-links">
-            <li><a href="#home">Startseite</a></li>
-            <li><a href="#services">Dienstleistungen</a></li>
-            <li><a href="#about">Über Uns</a></li>
-            <li><a href="#contact">Kontakt</a></li>
-            <li className="cta-button">
-              <a href="#contact" className="btn-primary">Jetzt Buchen</a>
-            </li>
-          </ul>
+<ul className="nav-links">
+  <li><a href="/#home" onClick={() => setIsMenuOpen(false)}>Startseite</a></li>
+  <li><a href="/#services" onClick={() => setIsMenuOpen(false)}>Dienstleistungen</a></li>
+  <li><a href="/#about" onClick={() => setIsMenuOpen(false)}>Über Uns</a></li>
+  <li><a href="/#contact" onClick={() => setIsMenuOpen(false)}>Kontakt</a></li>
+  <li>
+    {/* CRITICAL STRUCTURAL FIX FOR HASHROUTER PAGE TARGETING */}
+   <Link 
+          to="/visa-service" 
+          onClick={() => setIsMenuOpen(false)}
+          style={{ color: '#25D366', fontWeight: 'bold', textDecoration: 'none' }}
+        >
+          ✈️ Äthiopien Visa Service
+        </Link>
+  </li>
+</ul>
+
+
         </nav>
       </div>
     </header>
